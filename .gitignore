@@ -1,0 +1,15 @@
+/data/
+/daily/
+/index.html
+/今日简报.md
+/首轮选型.md
+*.zip
+*.log
+*.bak
+*.local.*
+.env
+.env.*
+node_modules/
+.DS_Store
+Thumbs.db
+*.tmp

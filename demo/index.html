@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>拾题 · 离线演示 · 项目选型工作台</title>
+<style>:root{--ink:#162f29;--sub:#60716c;--muted:#6d7c77;--line:#e2e7e3;--bg:#f5f7f4;--jade:#06795b;--lime:#c9fa9a;--forest:#133e34;--shadow:0 2px 4px #1e473507;--radius:19px;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:14px/1.6 "Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;background:var(--bg);-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}button,a{touch-action:manipulation}button{border:0;background:none;cursor:pointer;padding:0}
+button,nav a,.icon,.link,.brand,.actions,.legend div,.bottom span,.meta,.word,.search{display:inline-flex;align-items:center;gap:7px}
+button,a{transition:background-color .16s,color .16s,border-color .16s}button:disabled{opacity:.4;cursor:default}
+a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #51b88d;outline-offset:3px}
+h1,h2,h3,h4,p{margin:0}h1,h2,h3{line-height:1.35;letter-spacing:-.025em}h1{font-size:32px}h2{font-size:22px}h3{font-size:17px}p{line-height:1.75;color:var(--sub)}svg{flex:none;display:block}
+.wrap{width:min(1160px,91.5%);margin-inline:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.head,.row,.section-title,.tools,.footer,.modal-top,.task,.budget-input,.kinds,.bottom,.pages{display:flex;align-items:center;justify-content:space-between}
+.head{height:74px;gap:54px}
+.brand{font-size:23px;font-weight:750;letter-spacing:-.07em;gap:10px;white-space:nowrap}
+nav{display:flex;height:100%;gap:36px}
+nav a{position:relative;color:var(--sub);font-weight:500;font-size:15px;white-space:nowrap}
+nav a[aria-current=page],nav a:hover{color:var(--jade);font-weight:600}
+nav a[aria-current=page]:after{content:"";position:absolute;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--jade);inset-inline:0}
+.tools{margin-left:auto;gap:13px}
+#time{font-size:12px;font-variant-numeric:tabular-nums;color:var(--sub);display:flex;gap:8px;align-items:center}
+#time i,.dot,.eyebrow span{display:inline-block;width:7px;height:7px;border-radius:50%;background:#189c74}
+#time i{box-shadow:0 0 0 4px #e8f5ee}
+.icon{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:8px;flex:none;color:var(--muted)}
+.icon:hover,.icon.filled{background:#eef6f1;color:var(--jade)}
+.button{justify-content:center;padding:0 16px;min-height:39px;font-weight:600;font-size:13.5px;border:1px solid #d9e2dd;border-radius:10px;background:white;white-space:nowrap}
+.button:hover{border-color:#abbbb1;background:#f6faf7}
+.top-export,.dark{color:#fff;background:var(--forest);border:1px solid var(--forest)}
+.top-export:hover,.dark:hover{background:#205949;border-color:#205949}
+main{padding-top:31px}
+.surface{border:1px solid var(--line);background:#fff;border-radius:var(--radius);box-shadow:var(--shadow)}
+.hero{display:grid;grid-template-columns:1.94fr 1fr;gap:20px}
+.feature{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--radius);padding:31px 34px;background:radial-gradient(ellipse at 86% 110%,#235747,transparent 59%),linear-gradient(115deg,#103c31,#113e34 70%,#1c4f41);color:#fff}
+.feature:before{content:"";position:absolute;inset:0;z-index:-2;opacity:.24;background-image:radial-gradient(#90bf9e 0.8px,transparent 1px);background-size:16px 16px;mask-image:linear-gradient(95deg,transparent 26%,black)}
+.radar{position:absolute;z-index:-1;top:50%;right:-5%;transform:translateY(-50%);width:49%;height:auto;mask-image:linear-gradient(90deg,transparent,#000 22%)}
+.copy{width:66%;display:flex;height:100%;align-items:flex-start;flex-direction:column;justify-content:center}
+.eyebrow{font-size:12.5px;color:var(--lime);display:flex;gap:9px;align-items:center;letter-spacing:.035em;font-weight:500}
+.eyebrow i{background:#abd6bc66;height:11px;width:1px;margin-inline:3px}
+.eyebrow span{background:var(--lime);box-shadow:0 0 0 4px #c6f99712}
+.feature h1{margin:13px 0 8px;font-size:clamp(29px,2.6vw,36px);line-height:1.25;letter-spacing:-.03em}
+.feature p{color:#d3e5dc;font-size:14px;max-width:395px;line-height:1.8;text-wrap:pretty}
+.actions{gap:11px;flex-wrap:wrap;margin-top:22px}
+.lime{background:var(--lime);border:0;color:#163d31;gap:12px}
+.lime:hover{background:#dcffb7}
+.ghost{background:#ffffff07;border-color:#ffffff40;color:#f4fff9}
+.ghost:hover{background:#ffffff18;border-color:#ffffff66}
+.overview{padding:26px 28px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:13px}
+.overview h3{font-size:16px}.link{color:var(--jade);font-size:13px;font-weight:500;gap:4px}
+.link:hover,.post a:hover{text-decoration:underline;text-underline-offset:3px}
+.total{display:flex;align-items:baseline;color:var(--sub);font-size:13px;gap:8px}
+.total strong{font-size:40px;letter-spacing:-.05em;line-height:1.18;color:var(--ink);font-weight:670;font-variant-numeric:tabular-nums}
+.history{font-size:12px;color:#197253;background:#e9f7ee;border-radius:7px;align-self:center;padding:3px 8px;margin-left:auto}
+.history:hover{background:#cdf0d9}
+.uncovered{padding:19px 24px 6px}.uncovered p{font-size:13px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;margin-top:15px}
+td,th{padding:9px 5px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}
+.bar{height:10px;border-radius:9px;overflow:hidden;background:#84a7e6;display:flex}
+.bar i{display:block;height:100%;background:#14866b;border-right:3px solid white}
+.legend,.kinds{display:grid;grid-template-columns:.92fr 1.08fr;gap:10px;font-size:13px;color:var(--sub)}
+.legend div{white-space:nowrap;gap:6px}.legend b,.kinds b{color:var(--ink);margin-left:3px;font-weight:650}
+.dot{background:#14866b;width:9px;height:9px}.dot.hn{background:#84a7e6}
+.kinds{border-top:1px solid var(--line);padding-top:15px}
+.kinds span{display:flex;align-items:center;gap:4px}
+.section-title{margin:32px 0 17px}
+h2 small{font-weight:500;vertical-align:2px;color:var(--sub);background:#e5ebe6;font-size:13px;border-radius:8px;padding:2px 8px}
+.tabs,.word{display:inline-flex;gap:2px;border-radius:11px;background:#e9eee9;padding:4px}
+.tabs button{font-size:13px;padding:5px 16px;color:var(--sub);border-radius:8px}
+.tabs button:hover{color:var(--jade)}.tabs button.selected{background:white;color:var(--ink);font-weight:600;box-shadow:0 1px 4px #102f2220}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{position:relative;display:flex;flex-direction:column;align-items:stretch;padding:21px 23px 17px;transition:box-shadow .18s,border-color .18s,transform .18s}
+.card:hover,.card:focus-within{box-shadow:0 6px 20px #19382c0d;border-color:#b7cec0;transform:translateY(-2px)}
+.card h3{margin:15px 0 7px;font-size:19px}
+.cover{text-align:left;font-weight:650;letter-spacing:inherit}
+.cover:after{content:"";position:absolute;inset:0;border-radius:var(--radius)}
+.card .icon{z-index:1;align-self:start;margin-right:-5px}
+.card p{font-size:14px;margin-bottom:19px;flex:1}
+.meta{gap:11px;font-size:13px;color:var(--sub);font-weight:500}
+.badge{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#dcf5e9;color:#00785a}
+.launch,.helpdesk{background:#eee9fc;color:#714bbc}.outage,.hardware{background:#fcebd9;color:#bb611f}
+.local,.repos{background:#e6eefc;color:#3967bc}.edits{background:#fbe5ea;color:#ae4966}.feed{background:#e3f2f4;color:#197583}
+.bottom{margin-top:auto;border-top:1px solid #edf0ed;padding-top:14px;justify-content:flex-start;gap:18px;color:var(--sub);font-size:12.5px}
+.bottom span{gap:6px}.bottom em,.source{font-size:12px;font-style:normal;background:#f1f4f2;border-radius:7px;padding:3px 8px;white-space:nowrap;margin-left:auto}
+.bottom em.green,.source.v2ex{background:#e4f5ed;color:#07694e}
+.footer{margin-block:38px 24px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px;gap:18px;justify-content:flex-start}
+.footer .link{font-size:12px;color:inherit}#storage{margin-left:auto}
+.warning,.hint,.suggest{background:#fff6e3;color:#815118;font-size:13px;padding:13px 16px;border-radius:10px;line-height:1.75}
+.warning{margin-top:22px}
+.empty{text-align:center;grid-column:1/-1;padding:44px 14px;color:var(--sub)}
+.pagehead{margin:6px 0 24px}.pagehead p{margin-top:8px}
+.library,.budget,.tasks{padding:25px 29px}
+.filters{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:12px}
+select,.search,input:not([type=checkbox]),textarea{border-radius:9px;padding:9px 12px;border:1px solid #dce3df;background:#fff;min-width:0}
+select{cursor:pointer}.search{padding:0 13px;gap:0;color:var(--muted)}.search input[type=search]{border:none;width:100%;color:var(--ink)}
+.words{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.word{padding:2px 5px 2px 11px;font-size:13px;overflow-wrap:anywhere;word-break:break-all}
+.word .icon{width:25px;height:25px}.word svg{width:15px}
+.mini{min-height:31px;font-size:12px;padding-inline:10px}
+.summary{color:var(--muted);font-size:13px;margin:24px 0 10px}
+.post{border-top:1px solid var(--line);display:flex;gap:14px;padding:16px 0;align-items:flex-start}
+.post>div{flex:1;overflow-wrap:anywhere}.post a{font-size:15px;font-weight:550;line-height:1.55}.post a svg{display:inline;vertical-align:middle;color:#708079}
+.source{font-size:11px;min-width:46px;margin:1px 0 0;font-weight:700;text-align:center;flex:none}
+.source.hn{background:#eaf0fc;color:#315d99}
+.post-meta{font-size:12px;color:var(--muted);margin-top:4px}.post-meta b{color:var(--jade);margin-left:6px}
+.pages{gap:28px;justify-content:center;margin-top:20px}
+.planner{display:grid;grid-template-columns:340px 1fr;gap:20px;align-items:start}
+.budget{position:sticky;top:15px}.budget p,.tasks p,form p{font-size:13px;margin:9px 0 18px}
+.budget-input{margin-top:13px;font-weight:550}.budget-input input{width:77px;text-align:right;margin-right:8px;font-variant-numeric:tabular-nums}
+#allocation{margin:24px 0 12px;border-top:1px solid var(--line);padding-top:20px}
+#allocation .row{font-size:13px;color:var(--sub)}.budget-bar{margin:15px 0 9px;background:#e9eeea;height:13px}
+.budget-bar i{border:none}.budget-bar .free{background:#abe5bf}.budget-bar .hold{background:#84a7e6}
+.suggest{background:#edf8ec;color:#1e6346;font-weight:550;margin-top:17px}
+.hint{padding:0;background:transparent;color:var(--sub)}.budget .button{margin-top:18px;width:100%}
+.tasks h2{font-size:20px}.tasks h4{color:var(--jade);background:#f4f8f5;padding:8px 12px;border-radius:8px;margin:18px 0 1px;font-size:13px}
+.task{padding:14px 0;border-bottom:1px solid #edf1ef;gap:5px}
+.task>div{flex:1;overflow-wrap:anywhere}.task strong{font-weight:550;font-size:15px}
+.task input{margin-right:10px;width:18px;height:18px;accent-color:var(--jade);cursor:pointer}
+.done strong{text-decoration:line-through;opacity:.55}#task-list>.link{margin-top:22px}
+dialog{width:min(540px,94vw);max-height:90dvh;overflow:auto;border:0;border-radius:21px;padding:0 28px 28px;box-shadow:0 24px 75px #102c2840;color:var(--ink)}
+dialog.wide{width:min(685px,94vw)}dialog::backdrop{background:#0e302a66;backdrop-filter:blur(3px)}
+body:has(dialog[open]){overflow:hidden}
+.modal-top{position:sticky;top:0;z-index:2;background:white;padding:22px 0 16px;gap:15px}
+.modal-top h2{font-size:23px}.modal-top .icon{background:#f4f6f3}
+dialog .lead{gap:14px;margin:0 0 -4px}.lead p{color:#324d43;font-size:15px}
+.sheet{display:grid;gap:13px;background:#f4f8f5;margin:20px 0 14px;padding:18px;border-radius:14px}
+.sheet div{display:flex;align-items:baseline;gap:14px}.sheet b{white-space:nowrap;color:var(--jade);font-size:13.5px}
+details{border:1px solid var(--line);border-radius:10px;padding:11px 16px;font-size:13px;color:var(--sub)}
+summary{cursor:pointer;color:var(--ink);font-weight:600}details .row,details p,.prose .row{margin-top:9px}
+dialog h3{font-size:16px;margin:25px 0 12px}.prose h3:first-child{margin-top:0}.prose .row{font-size:13px}
+form label{font-weight:550}form input,form select,textarea{display:block;margin-top:7px;width:100%;font-weight:400}
+textarea{resize:vertical}.inputs{gap:12px;margin:15px 0}.inputs label:first-child{flex:1}.inputs label:last-child{width:30%}
+#toast{display:none;position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#123f35;color:white;box-shadow:0 8px 25px #24393220;padding:12px 21px;border-radius:12px;z-index:1000;width:max-content;max-width:92%}
+#toast.visible{display:block}#toast button{color:var(--lime);margin-left:18px}
+@media(max-width:1050px){
+  .head{gap:35px}nav{gap:24px}.hero{grid-template-columns:1.65fr 1fr}.overview{padding:22px}.feature{padding:27px}.copy{width:75%}
+  .cards{gap:14px}.card{padding:18px}.bottom{gap:10px;font-size:12px}.bottom em{padding-inline:6px}.planner{grid-template-columns:300px 1fr}
+  .library,.budget,.tasks{padding:22px}.tasks .row h2{font-size:18px}
+}
+@media(max-width:900px){
+  #time{display:none}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1.45fr 1fr;gap:14px}
+  .copy{width:90%}.radar{opacity:.45;right:-12%}.feature p{max-width:320px}.overview{padding:19px}.legend,.kinds{font-size:12px}.kinds{gap:3px}
+  .planner{grid-template-columns:1fr}.budget{position:static}.filters{grid-template-columns:repeat(3,minmax(0,1fr))}.search{grid-column:1/-1}
+}
+@media(max-width:720px){
+  .wrap{width:92%}.head{flex-wrap:wrap;height:auto;gap:0;padding-top:14px}.brand{font-size:21px}.brand svg{width:32px;height:32px}
+  .tools{gap:8px}.tools .button{font-size:13px;padding:0 12px;min-height:35px}
+  nav{order:3;width:100%;margin-top:13px;justify-content:space-around;height:44px;gap:0}nav a{font-size:14px}
+  main{padding-top:18px}.hero{grid-template-columns:1fr}.copy{width:83%}.feature{padding:23px}.radar{right:-10%;width:56%;opacity:.58}
+  .feature p{font-size:13.5px}.overview{gap:10px;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+  .overview .row{grid-column:1/-1}.overview .total{grid-column:1/-1}.overview strong{font-size:31px}.overview .bar{grid-column:1/-1}
+  .legend{grid-column:1/-1;font-size:13px;display:flex;justify-content:space-between}.kinds{display:none}
+  .section-title{margin:22px 0 12px}.section-title h2{font-size:18px}.tabs button{padding:4px 10px;font-size:12px}.cards{grid-template-columns:1fr}
+  .card h3{font-size:18px;margin-top:12px}.card p{margin-bottom:14px}.bottom{gap:16px}.footer{flex-wrap:wrap;gap:8px 18px}#storage{margin:0}
+  .task .icon{width:25px}.task input{margin:0 5px 0 0}.task strong{font-size:14px}
+  .library,.tasks,.budget{padding:17px}.post{gap:9px}.post a{font-size:14px}.source{min-width:40px;padding-inline:5px}
+  .filters{gap:5px}select{padding:9px 3px;font-size:13px}.pagehead h1{font-size:26px}
+  dialog{padding:0 18px 20px}.modal-top h2{font-size:20px}.sheet{padding:14px}.sheet div{display:block}.sheet p{margin-top:4px}
+}
+@media(max-width:445px){.copy{width:100%}.radar{opacity:.3;right:-14%;width:65%}.feature .button{padding-inline:12px}.feature .actions{gap:8px}.tasks .button{padding:0 10px}.tabs button{padding-inline:8px}.section-title small{padding-inline:5px}.sheet p{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap head">
+  <a class="brand" href="#radar" aria-label="拾题首页"><svg viewBox="0 0 40 40" width="36" height="36" fill="none"><rect width="40" height="40" rx="12" fill="#183d34"/><g stroke="#cdffa2" stroke-linecap="round" stroke-width="2.5"><path d="M32 19a12 12 0 1 1-11-11M26 21a6 6 0 1 1-7-7M20 20l10-10"/></g><circle cx="29" cy="11" r="3.4" fill="#cdffa2"/></svg>拾题</a>
+  <nav aria-label="功能导航"><a href="#radar">选题雷达</a><a href="#library">线索库</a><a href="#plan">余量计划</a></nav>
+  <div class="tools"><span id="time"></span><button class="icon" data-act="help" title="使用说明与数据备份" aria-label="使用说明与数据备份"></button>
+  <button class="button top-export" data-act="download" id="download"></button></div>
+</div></header>
+<div class="wrap" id="notice"><div class="warning"><strong>离线演示</strong>　帖子、时间与回复数均为虚构。试试收藏一个选题，或把验证任务加入余量计划。</div></div>
+<main class="wrap" id="main"></main>
+<div class="wrap footer"><span>拾题 · 本地工作台</span><button class="link" data-act="help">采集与评分说明</button><span id="storage"></span></div>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<div role="status" id="toast"></div>
+<input type="file" id="restore" accept=".json" hidden>
+<script type="application/json" id="snapshot">{"version":1,"now":1779242400000,"previous":1779156000000,"warnings":[],"reads":{"v2ex":{"count":10,"asOf":1779242400000},"hn":{"count":10,"asOf":1779242400000}},"items":[{"source":"v2ex","kind":"ask","title":"有没有能在断网时给录音加书签的工具？","comments":1,"createdAt":"2026-05-20T00:00:00.000Z","fresh":true,"delta":0,"id":"demo-18"},{"source":"v2ex","kind":"ask","title":"剩余额度够写测试，还是应该先整理文档？","comments":12,"createdAt":"2026-05-19T23:00:00.000Z","fresh":true,"delta":0,"id":"demo-1"},{"source":"hn","kind":"ask","title":"Is there an alternative to printing paper labels for storage boxes?","comments":0,"createdAt":"2026-05-19T21:00:00.000Z","fresh":true,"delta":0,"id":"demo-19"},{"source":"v2ex","kind":"ask","title":"怎么找到愿意试用桌面工具的第一批用户？","comments":5,"createdAt":"2026-05-19T19:00:00.000Z","fresh":true,"delta":0,"id":"demo-6"},{"source":"hn","kind":"ask","title":"How do you organize dormant Git repositories?","comments":3,"createdAt":"2026-05-19T16:00:00.000Z","fresh":true,"delta":0,"id":"demo-9"},{"source":"v2ex","kind":"ask","title":"怎么发现助手未经允许修改了手册里的例外条款？","comments":2,"createdAt":"2026-05-19T00:00:00.000Z","fresh":false,"delta":0,"id":"demo-12"},{"source":"hn","kind":"ask","title":"How do you plan a weekly AI token budget for small projects?","comments":8,"createdAt":"2026-05-18T22:00:00.000Z","fresh":false,"delta":3,"id":"demo-2"},{"source":"hn","kind":"show","title":"A paper-style token budget planner for one sprint","comments":4,"createdAt":"2026-05-18T21:00:00.000Z","fresh":false,"delta":1,"id":"demo-5"},{"source":"hn","kind":"ask","title":"Which launch channels brought back returning readers?","comments":6,"createdAt":"2026-05-18T14:00:00.000Z","fresh":false,"delta":2,"id":"demo-7"},{"source":"v2ex","kind":"ask","title":"怎样批量导出照片上的手写备注？","comments":7,"createdAt":"2026-05-18T11:00:00.000Z","fresh":false,"delta":3,"id":"demo-20"},{"source":"v2ex","kind":"ask","title":"额度怎么分给几个同时维护的插件？","comments":5,"createdAt":"2026-05-18T10:00:00.000Z","fresh":false,"delta":1,"id":"demo-3"},{"source":"v2ex","kind":"ask","title":"有没有办法暂时屏蔽首页重复出现的话题？","comments":0,"createdAt":"2026-05-18T01:00:00.000Z","fresh":false,"delta":0,"id":"demo-14"},{"source":"v2ex","kind":"show","title":"为独立产品做了个展示日历","comments":3,"createdAt":"2026-05-17T16:00:00.000Z","fresh":false,"delta":0,"id":"demo-8"},{"source":"hn","kind":"show","title":"A tiny repository catalog with handwritten notes","comments":6,"createdAt":"2026-05-17T08:00:00.000Z","fresh":false,"delta":0,"id":"demo-11"},{"source":"hn","kind":"show","title":"Review AI edits paragraph by paragraph","comments":1,"createdAt":"2026-05-16T23:00:00.000Z","fresh":false,"delta":0,"id":"demo-13"},{"source":"hn","kind":"show","title":"A local LLM benchmark for short summaries","comments":8,"createdAt":"2026-05-16T17:00:00.000Z","fresh":false,"delta":0,"id":"demo-17"},{"source":"hn","kind":"ask","title":"Can I prioritize review tasks around unused credits?","comments":2,"createdAt":"2026-05-16T16:00:00.000Z","fresh":false,"delta":0,"id":"demo-4"},{"source":"v2ex","kind":"other","title":"个人项目太多，怎样记住每个项目下次要做什么？","comments":2,"createdAt":"2026-05-16T06:00:00.000Z","fresh":false,"delta":1,"id":"demo-10"},{"source":"hn","kind":"ask","title":"What does your local LLM setup look like on a small laptop?","comments":2,"createdAt":"2026-05-15T18:00:00.000Z","fresh":false,"delta":0,"id":"demo-16"},{"source":"v2ex","kind":"show","title":"可撤销的话题过滤面板","comments":4,"createdAt":"2026-05-15T02:00:00.000Z","fresh":false,"delta":1,"id":"demo-15"}],"runs":[{"now":1779156000000,"total":15,"added":null,"rising":null,"partial":false},{"now":1779242400000,"total":20,"added":5,"rising":7,"partial":false}],"topics":[{"id":"quota","icon":"gauge","title":"AI 余量计划","category":"开发效率","pitch":"额度重置前，哪些任务值得先做？设好预留额度，再按任务的价值和预计用量安排这一轮。","test":"请 3 位有 AI 订阅的开发者列出手头的任务，先自行排序，再用规划器排一次。记录哪项选择变了，以及原因。","pass":"下一次额度重置前，至少 2 人主动回来重排一次。否则先查清估算成本是否太高。","limit":"手填剩余量和每项任务的预算，保留缓冲，导出一份可逐项验收的清单。不接入账号。","risk":"任务耗用波动大，主观预算可能让人误以为系统能保证用量。","asks":["demo-1","demo-2","demo-3","demo-4"],"shows":["demo-5"],"cross":true,"recent":3,"parts":[["相关讨论",40,40],["跨社区",20,20],["近 72 小时",15,15],["有回复的讨论",15,15],["有展示可参考",10,10]],"score":100},{"id":"launch","icon":"rocket","title":"首批用户实验簿","category":"产品增长","pitch":"帮刚做完产品的独立开发者对比发布渠道，分清哪一次展示真正带来了试用。","limit":"用一张表记录展示对象、渠道、消息版本、有效试用和回访。不自动发帖。","test":"请 3 名刚发布产品的开发者各填上最近两次尝试。对照访问量与完成核心操作的人数，选出下次要保留的渠道。","pass":"一周内 2 人愿意再记一轮，并能说清因此改变的渠道选择。","risk":"发帖受阻可能是社区规则问题，记录渠道无法替代产品定位或直接带来用户。","asks":["demo-6","demo-7"],"shows":["demo-8"],"cross":true,"recent":2,"parts":[["相关讨论",20,40],["跨社区",20,20],["近 72 小时",10,15],["有回复的讨论",10,15],["有展示可参考",10,10]],"score":70},{"id":"repos","icon":"folder","title":"个人项目台账","category":"开发效率","pitch":"给维护许多小项目的人一张清单，能找回每个仓库的用途、上次进展和下一件事。","limit":"用户选择项目目录，只读取项目名、说明与上次修改时间，生成可补注的离线索引。","test":"请维护 20 个以上仓库的人挑出 3 个两个月没碰的项目。计时比较直接翻目录和使用索引找回工作上下文的速度。","pass":"3 名试用者中有 2 名节约一半时间，且可以指出每个项目下一步做什么。","risk":"索引可找回文件，未必能找回决策。旧项目说明可能缺失。","asks":["demo-9","demo-10"],"shows":["demo-11"],"cross":true,"recent":1,"parts":[["相关讨论",20,40],["跨社区",20,20],["近 72 小时",5,15],["有回复的讨论",10,15],["有展示可参考",10,10]],"score":65},{"id":"edits","icon":"diff","title":"AI 改动核对单","category":"协作工具","pitch":"把助手改过的段落与原始任务并排展示，帮审阅者找出需要单独确认的修改。","limit":"粘贴任务和两版文本，按段落标示增删。每处选择接受、存疑或退回，不自动写文件。","test":"在一份模拟说明书中混入 2 处超出要求的编辑，让 3 人分别用普通修订记录和核对单审阅，记录漏检和用时。","pass":"至少 2 人能找全 2 处改动，且审阅用时没有增加。","risk":"段落比较不能判断意图，细微的语义变化仍需人来识别。","asks":["demo-12"],"shows":["demo-13"],"cross":false,"recent":1,"parts":[["相关讨论",10,40],["跨社区",0,20],["近 72 小时",5,15],["有回复的讨论",5,15],["有展示可参考",10,10]],"score":30},{"id":"feed","icon":"filter","title":"可调节的资讯过滤器","category":"信息管理","pitch":"帮读者暂时折叠占满首页的话题，同时保留一键恢复和检查误判的入口。","limit":"导入一页标题，按自选关键词折叠并展示命中原因。原列表始终可恢复。","test":"给 5 位经常读社区的人同一份 50 条标题列表，各选一个想少看的主题。请他们检查被折叠的标题。","pass":"3 人愿意保留过滤条件，且误折叠占全部折叠项的比例低于 10%。","risk":"简单词表可能过滤掉真正有用的内容，默认规则容易造成偏见。","asks":["demo-14"],"shows":["demo-15"],"cross":false,"recent":1,"parts":[["相关讨论",10,40],["跨社区",0,20],["近 72 小时",5,15],["有回复的讨论",0,15],["有展示可参考",10,10]],"score":25},{"id":"local","icon":"cpu","title":"本地模型试跑记录","category":"开发工具","pitch":"让准备在自己电脑上运行模型的人，按同一份样例比较速度、内存和可用性。","limit":"录入设备、模型、输入样例、峰值内存和耗时，生成只比较同类任务的试跑报告。","test":"选取两台可用设备，在每台设备上对同一种任务运行两个模型，检查能否看出各自适合的场景。","pass":"3 名使用者中至少 2 人能复现实验，并依据结果排除一个不适用的配置。","risk":"硬件、量化方式和版本差异会让不同设备的数据无法直接对比。","asks":["demo-16"],"shows":["demo-17"],"cross":false,"recent":0,"parts":[["相关讨论",10,40],["跨社区",0,20],["近 72 小时",0,15],["有回复的讨论",5,15],["有展示可参考",10,10]],"score":25}],"leads":[{"id":"demo-18","label":"找工具"},{"id":"demo-19","label":"找替代"},{"id":"demo-20","label":"找方法"}],"digest":"# 拾题 · 离线演示简报\n\n全部讨论、产品和回复数均为虚构，仅供体验工作流。\n\n## AI 余量计划 · 100 分\n\n额度重置前，哪些任务值得先做？设好预留额度，再按任务的价值和预计用量安排这一轮。\n\n- 讨论示例　剩余额度够写测试，还是应该先整理文档？\n- 讨论示例　How do you plan a weekly AI token budget for small projects?\n- 讨论示例　额度怎么分给几个同时维护的插件？\n- 讨论示例　Can I prioritize review tasks around unused credits?\n- 展示示例　A paper-style token budget planner for one sprint\n\n**验证方法**　请 3 位有 AI 订阅的开发者列出手头的任务，先自行排序，再用规划器排一次。记录哪项选择变了，以及原因。\n\n**继续条件**　下一次额度重置前，至少 2 人主动回来重排一次。否则先查清估算成本是否太高。\n\n**风险**　任务耗用波动大，主观预算可能让人误以为系统能保证用量。\n\n## 首批用户实验簿 · 70 分\n\n帮刚做完产品的独立开发者对比发布渠道，分清哪一次展示真正带来了试用。\n\n- 讨论示例　怎么找到愿意试用桌面工具的第一批用户？\n- 讨论示例　Which launch channels brought back returning readers?\n- 展示示例　为独立产品做了个展示日历\n\n**验证方法**　请 3 名刚发布产品的开发者各填上最近两次尝试。对照访问量与完成核心操作的人数，选出下次要保留的渠道。\n\n**继续条件**　一周内 2 人愿意再记一轮，并能说清因此改变的渠道选择。\n\n**风险**　发帖受阻可能是社区规则问题，记录渠道无法替代产品定位或直接带来用户。\n\n## 个人项目台账 · 65 分\n\n给维护许多小项目的人一张清单，能找回每个仓库的用途、上次进展和下一件事。\n\n- 讨论示例　How do you organize dormant Git repositories?\n- 讨论示例　个人项目太多，怎样记住每个项目下次要做什么？\n- 展示示例　A tiny repository catalog with handwritten notes\n\n**验证方法**　请维护 20 个以上仓库的人挑出 3 个两个月没碰的项目。计时比较直接翻目录和使用索引找回工作上下文的速度。\n\n**继续条件**　3 名试用者中有 2 名节约一半时间，且可以指出每个项目下一步做什么。\n\n**风险**　索引可找回文件，未必能找回决策。旧项目说明可能缺失。\n\n## AI 改动核对单 · 30 分\n\n把助手改过的段落与原始任务并排展示，帮审阅者找出需要单独确认的修改。\n\n- 讨论示例　怎么发现助手未经允许修改了手册里的例外条款？\n- 展示示例　Review AI edits paragraph by paragraph\n\n**验证方法**　在一份模拟说明书中混入 2 处超出要求的编辑，让 3 人分别用普通修订记录和核对单审阅，记录漏检和用时。\n\n**继续条件**　至少 2 人能找全 2 处改动，且审阅用时没有增加。\n\n**风险**　段落比较不能判断意图，细微的语义变化仍需人来识别。\n\n## 可调节的资讯过滤器 · 25 分\n\n帮读者暂时折叠占满首页的话题，同时保留一键恢复和检查误判的入口。\n\n- 讨论示例　有没有办法暂时屏蔽首页重复出现的话题？\n- 展示示例　可撤销的话题过滤面板\n\n**验证方法**　给 5 位经常读社区的人同一份 50 条标题列表，各选一个想少看的主题。请他们检查被折叠的标题。\n\n**继续条件**　3 人愿意保留过滤条件，且误折叠占全部折叠项的比例低于 10%。\n\n**风险**　简单词表可能过滤掉真正有用的内容，默认规则容易造成偏见。\n\n## 本地模型试跑记录 · 25 分\n\n让准备在自己电脑上运行模型的人，按同一份样例比较速度、内存和可用性。\n\n- 讨论示例　What does your local LLM setup look like on a small laptop?\n- 展示示例　A local LLM benchmark for short summaries\n\n**验证方法**　选取两台可用设备，在每台设备上对同一种任务运行两个模型，检查能否看出各自适合的场景。\n\n**继续条件**　3 名使用者中至少 2 人能复现实验，并依据结果排除一个不适用的配置。\n\n**风险**　硬件、量化方式和版本差异会让不同设备的数据无法直接对比。\n"}</script>
+<script>(() => {
+  'use strict';
+
+  function checkInt(value, name, min, max) {
+    if (!Number.isInteger(value) || value < min || value > max) {
+      throw new RangeError(name + ' 必须是 ' + min + ' 至 ' + max + ' 的整数');
+    }
+  }
+
+  function solve(tasks, remaining, reserve) {
+    if (!Array.isArray(tasks)) throw new TypeError('tasks 必须是数组');
+    checkInt(remaining, '剩余额度', 0, 100);
+    checkInt(reserve, '预留额度', 0, 100);
+    const capacity = Math.max(0, remaining - reserve);
+    const best = Array(capacity + 1).fill({ ids: [], cost: 0, value: 0 });
+    const seen = new Set();
+
+    // 从后往前考虑任务。效用、用量都相同时，选中当前任务的方案顺序更早。
+    for (let i = tasks.length - 1; i >= 0; i--) {
+      const task = tasks[i];
+      const name = '任务 ' + (i + 1);
+      if (!task || typeof task.id !== 'string' || !task.id.trim() || seen.has(task.id)) {
+        throw new TypeError(name + ' 的 id 必须是非空且唯一的字符串');
+      }
+      seen.add(task.id);
+      if (typeof task.title !== 'string' || typeof task.done !== 'boolean') {
+        throw new TypeError(name + ' 需要字符串 title 和布尔值 done');
+      }
+      checkInt(task.cost, name + ' 的用量', 1, 100);
+      checkInt(task.value, name + ' 的效用', 1, 5);
+      if (task.done) continue;
+
+      // 按预算降序更新，避免同一任务被重复使用。
+      for (let limit = capacity; limit >= task.cost; limit--) {
+        const tail = best[limit - task.cost];
+        const value = task.value + tail.value;
+        const cost = task.cost + tail.cost;
+        const prev = best[limit];
+        if (value > prev.value || (value === prev.value && cost <= prev.cost)) {
+          best[limit] = { ids: [task.id, ...tail.ids], cost, value };
+        }
+      }
+    }
+    return { ...best[capacity], capacity };
+  }
+
+  globalThis.RadarPlan = { solve };
+  if (typeof module !== 'undefined' && module.exports) module.exports = globalThis.RadarPlan;
+})();
+</script>
+<script>(() => {
+'use strict';
+const $ = selector => document.querySelector(selector);
+const $$ = selector => Array.from(document.querySelectorAll(selector));
+const data = JSON.parse($('#snapshot').textContent);
+const posts = new Map(data.items.map(i => [i.id, i]));
+const leads = new Map(data.leads.map(l => [l.id,l.label]));
+const topic = id => data.topics.find(t => t.id === id);
+const main = $('#main'), dialog = $('#dialog');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md = s => String(s).replace(/[\r\n]+/g,' ').replace(/[\\`*_<>{}[\]()#!|~]/g,'\\$&');
+const two = n => String(n).padStart(2,'0');
+function date(value, full = false) {
+  const d = new Date(value);
+  return two(d.getMonth()+1)+'/'+two(d.getDate())+(full ? ' '+two(d.getHours())+':'+two(d.getMinutes()) : '');
+}
+const paths = {
+  help:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M9 9a3 3 0 1 1 4 2.83c-.8.3-1 1-1 2M12 17h.01',
+  download:'M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4',
+  open:'M8 16 19 5M9 5h10v10M5 6v13h13', next:'M4 12h16m-6-6 6 6-6 6',
+  save:'M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z',
+  gauge:'M3 17a10 10 0 1 1 18 0ZM12 14l5-6M6 12h1M12 6v1M7 8l1 1',
+  rocket:'M14 5c2-2 5-2 7-2 0 3 0 5-2 7l-6 6-5-5ZM9 10H3l5-5h6M14 15v6l5-5v-6M7 15c-3 0-4 6-4 6s6-1 6-4M16 8h.01',
+  folder:'M3 19V5a1 1 0 0 1 1-1h6l2 3h8a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1M3 10h18',
+  diff:'M12 3v18M2 8h7M5.5 4.5v7M15 16h7',
+  filter:'M3 4h18l-7 9v6l-4 2v-8Z',
+  cpu:'M5 5h14v14H5ZM9 9h6v6H9ZM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3',
+  pulse:'M2 12h5l3-9 4 18 3-9h5',
+  layers:'M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5',
+  message:'M4 4h16a1 1 0 0 1 1 1v13H9l-6 4V5a1 1 0 0 1 1-1M7 9h10M7 13h6',
+  search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6',
+  close:'M5 5l14 14M5 19 19 5', plus:'M4 12h16M12 4v16', check:'M4 12l5 5L20 6',
+  edit:'M4 21l1-5L17 4l4 4-12 12ZM14 7l4 4', trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7',
+  bolt:'M14 2 4 14h7l-1 8 10-13h-7Z', cross:'M8 8H6a4 4 0 0 0 0 8h3M16 8h2a4 4 0 0 1 0 8h-3M8 12h8'
+};
+function icon(name, size = 18, fill = false) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" fill="${fill?'currentColor':'none'}" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
+}
+const act = (action,id='') => `data-act="${action}" data-id="${esc(id)}"`;
+const ib = (action,id,what,name,filled=false) => `<button ${act(action,id)} title="${what}" aria-label="${what}" class="icon ${filled?'filled':''}">${icon(name,19,filled)}</button>`;
+const btn = (action,text,cls='',id='') => `<button class="button ${cls}" ${act(action,id)}>${text}</button>`;
+const examples = [
+  ['给最常用的功能补一条回归测试',12,5],
+  ['用一条真实工作流检查新手说明',8,4],
+  ['复现最近一次失败，写下修复步骤',18,5],
+  ['做一版可点击的选题原型',28,4],
+  ['核对三条原帖，记录反对这个选题的证据',9,4],
+  ['为下一个版本拟定发布清单',10,2]
+].map(([title,cost,value],n) => ({id:'eg'+n,title,cost,value,done:false}));
+const key = 'shiti.demo.v1';
+let profile = {saved:[], tasks:examples, remaining:30, reserve:15, keywords:[]};
+let segment='all', query='', origin='', kind='', sort='new', page=0, timer;
+let undo, storageOK=true;
+function validate(p) {
+  if (!p || !Array.isArray(p.tasks) || p.tasks.length > 200 || p.tasks.some(t=>!t?.title?.trim() || t.title.length>160 || !/^[\w-]{1,70}$/.test(t.id)) ||
+      !Array.isArray(p.saved) || !p.saved.every(s=>typeof s==='string' && /^[a-z-]{1,40}$/.test(s)) ||
+      !Array.isArray(p.keywords) || p.keywords.length>12 || !p.keywords.every(w=>typeof w==='string' && w.trim() && w.length<=40)) throw Error();
+  RadarPlan.solve(p.tasks,p.remaining,p.reserve);
+  return p;
+}
+function save() {
+  try { localStorage.setItem(key, JSON.stringify(profile)); storageOK=true; }
+  catch { storageOK=false; }
+  $('#storage').textContent=storageOK ? '偏好与任务保存在当前浏览器' : '仅本次有效，请在帮助中备份';
+}
+try {
+  const p = localStorage.getItem(key);
+  if (p) profile=validate(JSON.parse(p));
+} catch { storageOK=false; }
+$('#storage').textContent=storageOK ? '偏好与任务保存在当前浏览器' : '未恢复本地记录，请检查浏览器存储';
+function notify(text,canUndo=false) {
+  clearTimeout(timer);
+  $('#toast').innerHTML=esc(text)+(canUndo ? '<button data-act="undo">撤销</button>' : '');
+  $('#toast').classList.add('visible');
+  timer=setTimeout(()=>$('#toast').classList.remove('visible'),4500);
+}
+function download(name,content) {
+  const el=document.createElement('a');
+  el.href=URL.createObjectURL(new Blob([content],{type:name.endsWith('.json')?'application/json':'text/markdown;charset=utf-8'}));
+  el.download=name;
+  el.click();
+  setTimeout(()=>URL.revokeObjectURL(el.href),5000);
+}
+const saved = t=>profile.saved.includes(t.id);
+const bookmark = t=>ib('save',t.id,saved(t)?'取消收藏':'收藏选题','save',saved(t));
+function showModal(title,content,wide=false) {
+  dialog.className=wide?'wide':'';
+  dialog.innerHTML=`<div class="modal-top"><h2 id="dialog-title">${esc(title)}</h2>${ib('close','','关闭','close')}</div>${content}`;
+  if(!dialog.open) dialog.showModal();
+  dialog.scrollTop=0;
+}
+function radarArt() {
+  const dots=[[64,-39,5],[-52,-72,3],[16,87,4],[103,49,2],[-65,28,4],[-106,78,2],[8,-32,2]];
+  return `<svg class="radar" viewBox="-168 -132 336 264" aria-hidden="true">
+    <defs><linearGradient id="sweep" x1=".1" x2=".91" y1=".8" y2=".6"><stop stop-color="#aaf897" stop-opacity="0"/><stop offset="1" stop-color="#91f697" stop-opacity=".31"/></linearGradient></defs>
+    <g stroke="#b1efcd" opacity=".24" fill="none">
+    ${[31,62,94,126,158].map(r=>`<circle r="${r}"/>`).join('')}
+    <circle r="117" stroke-dasharray="1 5" stroke-width="4"/>
+    <path stroke-dasharray="3 5" d="M-168 0H168M0-140V140M-104-104 104 104M-104 104 104-104"/></g>
+    <path fill="url(#sweep)" d="M0 0 -55-113.4A126 126 0 0 1 107.4-65.9Z"/>
+    <path d="M0 0 107.4-65.9" stroke="#c5fc9e" stroke-width="1.5"/>
+    <circle r="4" fill="#fff"/>
+    ${dots.map(([x,y,r])=>`<g transform="translate(${x} ${y})" fill="#c4ff99"><circle r="${r*2.5}" opacity=".15"/><circle r="${r}"/></g>`).join('')}
+  </svg>`;
+}
+function overview() {
+  const v = data.items.filter(p=>p.source==='v2ex').length;
+  const show = data.items.filter(p=>p.kind==='show').length, total=data.items.length;
+  const stat=(label,count,cls)=>`<div><span class="dot ${cls}"></span>${label}<b>${count}</b></div>`;
+  return `<aside class="overview surface"><div class="row"><h3>近 14 天采样</h3><button class="link" ${act('library')}>线索库 ${icon('next',15)}</button></div>
+    <div class="total"><strong>${total}</strong> 条帖子 <button class="history" data-act="history" title="查看采集记录">${data.previous?'本轮新增 '+data.items.filter(t=>t.fresh).length:'首次采集'} ${icon('next',13)}</button></div>
+    <div class="bar"><i style="width:${100*v/Math.max(1,total)}%"></i></div>
+    <div class="legend">${stat('V2EX',v,'v2ex')}${stat('Hacker News',total-v,'hn')}</div>
+    <div class="kinds"><span>提问与讨论 <b>${total-show}</b></span><span>产品展示 <b>${show}</b></span></div></aside>`;
+}
+function radar() {
+  const first=data.topics[0];
+  main.innerHTML=`<div class="hero"><section class="feature">
+    ${radarArt()}<div class="copy">
+    <div class="eyebrow"><span></span>${first?'本期优先验证':'等待匹配'}<i></i>${first?.cross?'跨社区讨论':'公开线索'}</div>
+    <h1>${first?.title || '浏览最新线索'}</h1>
+    <p>${first?.pitch || '本期规则未匹配到相关讨论。在线索库中搜索你感兴趣的问题。'}</p>
+    <div class="actions">${first?.id==='quota'?btn('plan','打开余量计划 '+icon('next',17),'lime'):btn(first?'detail':'library', (first?'查看验证方案':'查看线索')+' '+icon('next',17),'lime',first?.id)}
+    ${first?.id==='quota' ? btn('detail','查看选题依据','ghost',first.id) : first ? btn('fromtopic','加入计划','ghost',first.id):''}</div>
+    </div></section>${overview()}</div>
+    <div class="section-title"><h2>候选选题 <small>${data.topics.length}</small></h2><div class="tabs">
+    ${[['all','全部'],['cross','跨社区'],['saved','已收藏']].map(([id,s])=>`<button class="${segment===id?'selected':''}" ${act('segment',id)}>${s}</button>`).join('')}</div></div>
+    <div class="cards">${data.topics.filter(t=>segment==='all'||(segment==='cross'?t.cross:saved(t))).map(card).join('') ||
+    `<div class="empty surface">${segment==='saved'?'本期还没有收藏，点击选题卡右上角的书签即可收藏。':'没有符合条件的选题。'}</div>`}</div>
+    ${segment==='all'&&leads.size?`<div class="section-title"><h2>未归类求助 <small>${leads.size}</small></h2><button class="link" data-act="leads">查看全部 ${icon('next',16)}</button></div>
+    <div class="surface uncovered"><p>这些提问还没匹配到预设选题。用加号把想验证的问题加入计划。</p>
+    ${data.leads.slice(0,4).map(l=>post(posts.get(l.id),true)).join('')}</div>`:''}`;
+}
+function card(t) {
+  const signal=t.asks.length<2?'单条线索':t.cross?'跨社区':'同社区';
+  return `<article class="card surface"><div class="row"><div class="meta"><span class="badge ${t.id}">${icon(t.icon,21)}</span>${t.category}</div>${bookmark(t)}</div>
+  <h3><button class="cover" ${act('detail',t.id)}>${esc(t.title)}</button></h3><p>${esc(t.pitch)}</p>
+  <div class="bottom"><span>${icon('message',15)} ${t.asks.length} 条讨论</span><span>${icon('layers',16)} ${t.shows.length} 个参考</span><em class="${t.cross?'green':''}">${signal}</em></div></article>`;
+}
+function source(p) {
+  return `<span class="source ${p.source}">${p.source==='hn'?'HN':'V2EX'}</span>`;
+}
+function post(p,add=false) {
+  return `<div class="post">${source(p)}<div><strong>${esc(p.title)}</strong>
+    <div class="post-meta">${date(p.createdAt)} · ${leads.get(p.id)||(p.kind==='show'?'产品展示':p.kind==='ask'?'问答区':'想法')} · ${p.comments} 条回复 ${p.fresh?'<b>本轮新增</b>':p.delta?' <b>+'+p.delta+' 回复</b>':''}</div></div>
+    ${add?ib('frompost',p.id,'添加验证任务','plus'):''}</div>`;
+}
+const statements = t=>[['首版范围',t.limit],['怎样验证',t.test],['继续条件',t.pass],['主要风险',t.risk]];
+function detail(t) {
+  showModal(t.title,`<div class="row lead"><p>${esc(t.pitch)}</p>${bookmark(t)}</div>
+    <div class="actions">${btn('fromtopic',icon('plus',16)+' 加入余量计划','dark',t.id)}${btn('brief',icon('download',16)+' 导出验证卡','',t.id)}</div>
+    <div class="sheet">${statements(t).map(([s,v])=>`<div><b>${s}</b><p>${esc(v)}</p></div>`).join('')}</div>
+    <details><summary>线索阅读优先级 · ${t.score} 分</summary>
+    ${t.parts.map(([s,n,m])=>`<div class="row"><span>${s}</span><b>${n} / ${m}</b></div>`).join('')}
+    <p>分数只用于安排核对顺序。按关键词关联，可能误匹配，不能推断付费意愿。</p></details>
+    <h3>相关讨论 · ${t.asks.length}</h3>${t.asks.map(id=>post(posts.get(id))).join('')}
+    ${t.shows.length?'<h3>产品参考 · '+t.shows.length+'</h3>'+t.shows.map(id=>post(posts.get(id))).join(''):''}`,true);
+}
+function brief(t) {
+  const refs=ids=>ids.map(id=>'- '+md(posts.get(id).title));
+  download(t.title+'-验证卡.md',['# 演示验证卡 · '+t.title,t.pitch,...statements(t).map(([s,v])=>'## '+s+'\n\n'+v),
+    '## 讨论示例\n\n'+refs(t.asks).join('\n'),...(t.shows.length?['## 产品参考\n\n'+refs(t.shows).join('\n')]:[]),
+    '## 试验记录\n\n- 日期\n- 实际行为\n- 反对证据\n- 继续、调整或停止的理由'].join('\n\n'));
+}
+function options(pairs,sel) {return pairs.map(([id,s])=>`<option value="${id}" ${id===sel?'selected':''}>${s}</option>`).join('');}
+function library() {
+  main.innerHTML=`<div class="pagehead"><h1>线索库</h1><p>在虚构的中英文标题中搜索，点右侧加号把问题记入计划。</p></div>
+  <div class="surface library"><div class="filters">
+  <label class="search">${icon('search')}<input type="search" maxlength="80" id="query" placeholder="搜索中英文标题" aria-label="搜索标题" value="${esc(query)}"></label>
+  <select id="origin" aria-label="来源">${options([['','全部来源'],['v2ex','V2EX'],['hn','Hacker News']],origin)}</select>
+  <select id="kind" aria-label="帖子类型">${options([['','全部类型'],['lead','未归类求助'],['ask','提问与讨论'],['show','产品展示'],['fresh','本轮新增'],['rising','回复增长']],kind)}</select>
+  <select id="sort" aria-label="排序">${options([['new','最新发布'],['comments','回复最多'],['delta','增长最多']],sort)}</select></div>
+  <div class="words">${btn('keyword',icon('plus',15)+' 关注当前搜索','mini')}${profile.keywords.map((w,i)=>`<span class="word"><button ${act('keyword-search',i)}>${esc(w)}</button>${ib('unfollow',i,'取消关注','close')}</span>`).join('')}</div>
+  <div id="results"></div></div>`;
+  $('#query').oninput=e=>{query=e.target.value;page=0;results();};
+  for(const name of ['origin','kind','sort']) $('#'+name).onchange=e=>{
+    if(name==='origin') origin=e.target.value;
+    if(name==='kind') kind=e.target.value;
+    if(name==='sort') sort=e.target.value;
+    page=0;results();
+  };
+  results();
+}
+function results() {
+  const q=query.toLowerCase().trim();
+  const arr=data.items.filter(p=>(!origin||p.source===origin)&&p.title.toLowerCase().includes(q)&&
+    (!kind || (kind==='lead'?leads.has(p.id):kind==='fresh'?p.fresh:kind==='rising'?p.delta>0:kind==='show'?p.kind==='show':p.kind!=='show')));
+  if(sort!=='new') arr.sort((a,b)=>b[sort]-a[sort]);
+  const n=15;
+  $('#results').innerHTML=`<div class="row summary"><span>共 ${arr.length} 条</span><button class="link" data-act="reset">重置筛选</button></div>`+
+    (arr.slice(page*n,(page+1)*n).map(p=>post(p,true)).join('')||'<div class="empty">没有匹配的帖子。可换个关键词或重置筛选。</div>')+
+    (arr.length>n?`<div class="pages"><button ${act('prev')} ${!page?'disabled':''}>上一页</button>${page+1} / ${Math.ceil(arr.length/n)}<button ${act('next')} ${(page+1)*n>=arr.length?'disabled':''}>下一页</button></div>`:'');
+}
+function solution() {return RadarPlan.solve(profile.tasks,profile.remaining,profile.reserve);}
+function planner() {
+  main.innerHTML=`<div class="pagehead"><h1>余量计划</h1><p>输入当前窗口剩余的额度和想预留的部分，按你的估算挑选价值最高的任务组合。</p></div>
+  <div class="planner"><section class="surface budget"><h3>本轮预算</h3><p>手动填写，占整个额度窗口的百分比。</p>
+    ${[['remaining','当前剩余'],['reserve','希望预留']].map(([k,v])=>`<label class="budget-input"><span>${v}</span><span><input id="${k}" type="number" min="0" max="100" step="1" value="${profile[k]}" required>%</span></label>`).join('')}
+    <div id="allocation"></div><div class="hint">用量是手填估计。这里不读取账户，也不会运行任务或限制真实消耗。完成任务后，请按实际余额更新“当前剩余”。</div>
+    ${btn('plan-export',icon('download',17)+' 导出任务清单','dark')}
+  </section>
+  <section class="surface tasks"><div class="row"><h2>任务清单</h2>${btn('add',icon('plus',17)+' 添加任务','dark')}</div>
+  <p>按价值总分选取，同分时优先节省额度。点击铅笔调整估算。</p><div id="task-list"></div>
+  </section></div>`;
+  for (const k of ['remaining','reserve']) {
+    const input=$('#'+k);
+    input.oninput=()=>{
+      if (!input.validity.valid) return;
+      profile[k]=Number(input.value);
+      save(); recalculate();
+    };
+    input.onblur=()=>{ if(!input.validity.valid) { input.value=profile[k];notify('请输入 0 到 100 的整数'); } };
+  }
+  recalculate();
+}
+function recalculate() {
+  const result=solution(), ids=result.ids, free=profile.remaining-result.cost;
+  const prog=(w,cls)=>`<i class="${cls}" style="width:${w}%"></i>`;
+  $('#allocation').innerHTML=`<div class="total"><strong>${result.cost}%</strong> 计划使用</div><div class="bar budget-bar">
+  ${prog(result.cost,'use')}${prog(result.capacity-result.cost,'free')}${prog(Math.min(profile.reserve,profile.remaining),'hold')}</div>
+  <div class="row"><span>可分配 ${result.capacity}%</span><span>预计余下 ${free}%</span></div>
+  <div class="suggest">${profile.reserve>profile.remaining?'余额已低于预留值，本轮暂停安排。':!ids.length?'没有能排入预算的未完成任务。':'建议做 '+ids.length+' 项，合计价值 '+result.value+' 分。'}</div>`;
+  const tasks=profile.tasks, chosen=tasks.filter(t=>ids.includes(t.id));
+  const groups=[['建议本轮完成',chosen],['留待下轮',tasks.filter(t=>!t.done&&!ids.includes(t.id))],['已完成',tasks.filter(t=>t.done)]];
+  $('#task-list').innerHTML=groups.filter(([,arr])=>arr.length).map(([s,arr])=>`<h4>${s} · ${arr.length}</h4>`+
+    arr.map(t=>`<div class="task ${t.done?'done':''}"><input type="checkbox" ${act('done',t.id)} ${t.done?'checked':''} aria-label="标记完成 ${esc(t.title)}">
+    <div><strong>${esc(t.title)}</strong><div class="post-meta">预算 ${t.cost}%　价值 ${t.value} / 5 ${t.id.startsWith('eg')?'　示例':''}</div></div>
+    ${ib('edit',t.id,'编辑任务','edit')}${ib('remove',t.id,'删除任务','trash')}</div>`).join('')).join('') ||
+    '<div class="empty">还没有任务。可自行添加，也可以从选题卡加入。</div>';
+  if(tasks.some(t=>t.id.startsWith('eg'))) $('#task-list').innerHTML+='<button class="link" data-act="clear-eg">移除所有示例</button>';
+}
+function editTask(task,title='') {
+  if (!task && profile.tasks.length>=200) return notify('任务已达 200 项，请先整理清单');
+  showModal(task?'编辑任务':'添加到余量计划',`<form id="task-form"><label>任务及验收目标
+    <textarea required maxlength="160" name="title" rows="3">${esc((task?.title ?? title).slice(0,160))}</textarea></label>
+    <div class="row inputs"><label>预算占整个窗口的百分比<input type="number" name="cost" required min="1" max="100" step="1" value="${task?.cost??10}"></label>
+    <label>价值分<select name="value">${options([5,4,3,2,1].map(n=>[n,n+' 分']),task?.value??3)}</select></label></div>
+    <p>预算由你估算。价值为 1 到 5 分，5 分最高。</p>
+    <div class="actions"><button class="button dark" type="submit">保存任务</button><button class="button" type="button" data-act="close">取消</button></div></form>`);
+  $('#task-form').onsubmit=e=>{
+    e.preventDefault();
+    const form=new FormData(e.target), label=form.get('title').trim();
+    if (!label || label.length>160) {e.target.elements.title.focus();return;}
+    const fields={title:label,cost:Number(form.get('cost')),value:Number(form.get('value'))};
+    if (task) {
+      Object.assign(task,fields);
+      if(task.id.startsWith('eg')) task.id='t'+crypto.randomUUID();
+    } else profile.tasks.push({...fields,id:'t'+crypto.randomUUID(),done:false});
+    save();dialog.close();go('plan');notify('已保存任务');
+  };
+  $('#task-form textarea').focus();
+}
+function planExport() {
+  const r=solution();
+  const text=['# 本轮余量计划','','剩余 '+profile.remaining+'%　预留 '+profile.reserve+'%　计划使用 '+r.cost+'%','',
+    '用量均按整个窗口手工估算，完成一项后请重新核对余额。',''];
+  for (const [s,filter] of [['本轮建议',t=>r.ids.includes(t.id)],['下轮再看',t=>!r.ids.includes(t.id)&&!t.done],['已完成',t=>t.done]]) {
+    const group=profile.tasks.filter(filter);
+    if(group.length) text.push('## '+s,'',...group.map(t=>'- ['+(t.done?'x':' ')+'] '+md(t.title)+'（预算 '+t.cost+'%，价值 '+t.value+'/5）'),'');
+  }
+  download('余量计划.md',text.join('\n'));
+}
+function showHistory() {
+  showModal('采集记录',`<p>最多列出最近 60 次有结果的采集。新增按本次首次收录计算，回温是回复数上升的旧帖数。</p>
+    <table><thead><tr><th>本机时间</th><th>收录</th><th>新增</th><th>回温</th></tr></thead><tbody>
+    ${(data.runs||[]).slice().reverse().map(r=>`<tr><td>${date(r.now,true)}${r.partial?' · 部分失败':''}</td><td>${r.total}</td><td>${r.added??'—'}</td><td>${r.rising??'—'}</td></tr>`).join('')}</tbody></table>
+    <div class="actions">${btn('fresh','查看本轮新增','dark')}${btn('rising','查看回复增长')}</div>`);
+}
+function help() {
+  showModal('关于拾题',`<div class="prose">
+    <h3>离线演示</h3><p>此页只含虚构示例，两轮模拟采集相隔一天。来源标签仅用于体验筛选，不提供原帖链接。</p>
+    ${Object.entries(data.reads).map(([k,r])=>`<div class="row"><b>${k==='hn'?'Hacker News':'V2EX'}</b><span>本轮读取 ${r.count} 条 · ${r.asOf ? date(r.asOf,true):'暂无成功记录'}</span></div>`).join('')}
+    <h3>选题如何出现</h3><p>按预设中英文词组匹配讨论标题，少数主题也看正文关键词。预设方案需至少一条相关讨论才会出现。讨论数最多 40 分，两社区都有讨论加 20 分，近 72 小时的讨论最多 15 分，有回复的讨论最多 15 分，有产品参考加 10 分。点击选题查看明细。分数用于阅读排序，实际需求需要访谈或试用验证。</p>
+    <h3>怎样更新</h3><p>演示页内容固定。要采集公开数据，请在项目根目录运行 node radar.mjs update，打开根目录的 index.html。</p>
+    <h3>个人记录</h3><p>收藏、搜索词和任务存于当前浏览器。移动文件、切换浏览器或清除数据可能导致记录丢失，建议先备份。导入会替换当前记录。</p>
+    <div class="actions">${btn('backup','导出备份','dark')}${btn('import','导入备份')}${btn('history','采集记录')}</div></div>`);
+}
+function view() {return ['#plan','#library'].includes(location.hash)?location.hash.slice(1):'radar';}
+function go(name) {
+  if(dialog.open)dialog.close();
+  if(view()===name) render();
+  else location.hash=name;
+}
+function render() {
+  const tab=view();
+  if(dialog.open)dialog.close();
+  $$('nav a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+tab?'page':'false'));
+  $('#download').innerHTML=icon('download',16)+(tab==='plan'?'导出清单':'导出简报');
+  if(tab==='plan')planner();else if(tab==='library')library();else radar();
+  scrollTo(0,0);
+}
+function removeTasks(test) {
+  undo=profile.tasks;
+  profile.tasks=profile.tasks.filter(t=>!test(t));save();recalculate();
+  notify('已移除任务',true);
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');
+  if(!b)return;
+  const {act:a,id}=b.dataset;
+  const t=topic(id), task=profile.tasks.find(t=>t.id===id);
+  switch(a){
+    case 'help':help();break;
+    case 'history':showHistory();break;
+    case 'leads':case 'fresh':case 'rising':
+      kind=a==='leads'?'lead':a;origin=query='';sort=a==='rising'?'delta':'new';page=0;go('library');break;
+    case 'close':dialog.close();break;
+    case 'plan':case 'library':go(a);break;
+    case 'segment':segment=id;radar();break;
+    case 'detail':detail(t);break;
+    case 'save':
+      profile.saved=saved(t)?profile.saved.filter(s=>s!==id):[...profile.saved,id];
+      save();radar();if(dialog.open)b.outerHTML=bookmark(t);break;
+    case 'brief':brief(t);break;
+    case 'download':
+      if(view()==='plan')planExport();
+      else download('选题简报.md',data.digest);
+      break;
+    case 'backup':download('拾题-本地记录.json',JSON.stringify(profile,null,2));break;
+    case 'import':$('#restore').click();break;
+    case 'add':editTask();break;
+    case 'fromtopic':editTask(null,'验证「'+t.title+'」　'+t.test);break;
+    case 'frompost':editTask(null,'从示例提炼一个可验证的问题　'+posts.get(id).title.slice(0,80));break;
+    case 'edit':editTask(task);break;
+    case 'remove':removeTasks(t=>t.id===id);break;
+    case 'clear-eg':removeTasks(t=>t.id.startsWith('eg'));break;
+    case 'undo':if(undo){profile.tasks=undo;undo=null;save();if(view()==='plan')recalculate();notify('已恢复任务');}break;
+    case 'done':task.done=b.checked;save();recalculate();break;
+    case 'plan-export':planExport();break;
+    case 'prev':case 'next':page+=a==='next'?1:-1;results();scrollTo(0,0);break;
+    case 'reset':query=origin=kind='';sort='new';page=0;library();break;
+    case 'keyword':
+      if(!query.trim()||query.trim().length>40){notify('先输入 1 到 40 个字的关键词');$('#query').focus();break;}
+      if(profile.keywords.includes(query.trim())){notify('已关注该关键词');break;}
+      if(profile.keywords.length>=12){notify('最多关注 12 个关键词');break;}
+      profile.keywords.push(query.trim());save();library();break;
+    case 'keyword-search':query=profile.keywords[id];page=0;library();break;
+    case 'unfollow':profile.keywords.splice(Number(id),1);save();library();break;
+  }
+});
+$('#restore').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try {
+    if(file.size>1024*1024)throw Error();
+    const next=validate(JSON.parse(await file.text()));
+    if(confirm('用备份替换当前的任务、关注词和收藏？')) {profile=next;save();render();notify('已恢复备份');}
+  }catch{alert('无法导入，请使用拾题导出的 JSON 备份。');}
+  e.target.value='';
+};
+window.addEventListener('hashchange',render);
+dialog.addEventListener('click',e=>{
+  if(e.target!==dialog)return;
+  const r=dialog.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
+});
+window.addEventListener('storage',e=>{if(e.key===key&&e.newValue)try{profile=validate(JSON.parse(e.newValue));if(!dialog.open)render();}catch{}});
+$('#time').innerHTML='<i></i>模拟快照 '+date(data.now,true);
+$('.tools .icon').innerHTML=icon('help',19);
+if (data.warnings.length) $('#notice').innerHTML='<div class="warning">'+data.warnings.map(esc).join('　')+'</div>';
+render();
+})();
+</script>
+</body>
+</html>
