@@ -2,9 +2,15 @@
 
 在 V2EX 和 Hacker News 的讨论里找值得核实的问题，给每个候选项目设计一次小试验，再按手头的 AI 额度决定先做哪几件事。
 
-**[下载离线演示](https://github.com/zhpzhu/shiti-radar/releases/download/v0.1.0/shiti-radar-demo.html)** · [首次选型与验证记录](docs/validation.md) · [采集、评分与运行说明](docs/guide.md) · [版本记录](CHANGELOG.md)
+**[下载离线演示](https://github.com/zhpzhu/shiti-radar/releases/download/v0.1.0/shiti-radar-demo.html)** · **[参与讨论](https://github.com/zhpzhu/shiti-radar/discussions)** · [首次选型与验证记录](docs/validation.md) · [采集、评分与运行说明](docs/guide.md) · [版本记录](CHANGELOG.md)
 
 ![拾题离线演示，左侧展示优先验证的选题，右侧显示社区样本，下方可收藏候选方向](docs/images/radar.png)
+
+## 想听听你的选题经历
+
+你最近一次决定做一个小项目，是因为看到了哪条求助，还是自己反复遇到了同一个麻烦？欢迎来 [讨论区](https://github.com/zhpzhu/shiti-radar/discussions) 聊聊你试过的办法，以及什么证据让你决定继续或放弃。
+
+试用后发现选题匹配有误、页面异常或导出失败，可以[提交问题](https://github.com/zhpzhu/shiti-radar/issues/new)，附上复现步骤和预期结果。公开发帖前请隐去账号、密钥和私人任务。
 
 ## 先试一次
 
